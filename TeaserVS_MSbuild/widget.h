@@ -15,6 +15,9 @@ public:
     Widget(QWidget *parent = nullptr);
     ~Widget();
 
+private slots:
+    void onSubmitButtonClicked();
+
 private:
     Ui::WidgetClass *ui;
 };
