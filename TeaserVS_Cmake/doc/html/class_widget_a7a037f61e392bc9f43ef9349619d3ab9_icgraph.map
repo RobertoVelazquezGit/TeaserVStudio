@@ -1,0 +1,5 @@
+<map id="Widget::onSubmitButtonClicked" name="Widget::onSubmitButtonClicked">
+<area shape="rect" id="Node000001" title="Writes the last name, first name and plain&#45;text message to qDebug()." alt="" coords="165,5,372,32"/>
+<area shape="rect" id="Node000002" href="$class_widget.html#ace1aa23652eb4425355a81760b39fd37" title="Creates the controls before connecting the button signal." alt="" coords="5,5,117,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,19,117,21,117,16,151,18"/>
+</map>

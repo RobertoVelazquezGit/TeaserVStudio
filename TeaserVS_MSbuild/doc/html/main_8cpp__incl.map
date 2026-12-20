@@ -1,0 +1,11 @@
+<map id="main.cpp" name="main.cpp">
+<area shape="rect" id="Node000001" title="Starts the Qt Widgets application." alt="" coords="175,5,249,32"/>
+<area shape="rect" id="Node000002" href="$widget_8h.html" title="Declares the application window and its submission slot." alt="" coords="107,80,178,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,31,167,71,163,67,198,34"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="202,80,363,107"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="225,30,263,69,257,69,223,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,155,144,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="133,106,98,145,95,141,128,108"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="168,155,256,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="156,105,192,143,187,143,154,110"/>
+</map>

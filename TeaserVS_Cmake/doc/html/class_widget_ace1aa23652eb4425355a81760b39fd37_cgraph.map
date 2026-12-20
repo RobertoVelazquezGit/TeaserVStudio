@@ -1,0 +1,5 @@
+<map id="Widget::Widget" name="Widget::Widget">
+<area shape="rect" id="Node000001" title="Creates the controls before connecting the button signal." alt="" coords="5,5,117,32"/>
+<area shape="rect" id="Node000002" href="$class_widget.html#a7a037f61e392bc9f43ef9349619d3ab9" title="Writes the last name, first name and plain&#45;text message to qDebug()." alt="" coords="165,5,372,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,16,152,18,146,19,117,21"/>
+</map>
