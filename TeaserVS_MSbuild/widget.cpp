@@ -1,3 +1,5 @@
+/// @file widget.cpp
+/// @brief Connects the form to the handler that logs its contents.
 #include "widget.h"
 #include <QDebug>
 
