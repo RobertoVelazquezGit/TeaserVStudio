@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From preset to executable | TeaserVS_Cmake</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172e42;font:17px/1.55 "Segoe UI",sans-serif}main{max-width:950px;margin:auto;padding:36px 5%}header{background:#102d40;color:white;padding:clamp(22px,5vw,46px);border-radius:16px;border-top:5px solid #45d4ad}small,b.num{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1.5px;color:#087363}header small{color:#7eeacb}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-1px;margin:15px 0}header p{color:#d0e3ed;margin-bottom:0}section{margin:34px 0}h2{font-size:25px;margin:5px 0 10px}p{margin:8px 0 15px}code,pre{font: .93em/1.6 Consolas,monospace;overflow-wrap:anywhere}code{color:#095b69}pre{white-space:pre-wrap;background:#102d40;color:#ecf7fa;padding:16px;border-radius:9px}a{color:#096875;text-underline-offset:3px}article,.node{background:white;border:1px solid #cfdae0;border-radius:10px;padding:14px 18px;break-inside:avoid}.node{text-align:center}.node strong,article strong{display:block}.node span{font-size:15px}.flow{max-width:660px;margin:18px auto}.arrow{text-align:center;color:#087363;font-weight:bold;line-height:1.4}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.active{background:#dff7ef;border-color:#54b99d}article{border-left:4px solid #188c7b}article p:last-child{margin-bottom:0}footer{border-top:1px solid #ccd8df;padding:14px 0;font-size:14px} @media(max-width:600px){.pair{grid-template-columns:1fr}main{padding:18px 4%}}@media print{body{background:white;font-size:11pt}main{padding:0}header,pre{background:white;color:#102d40;border:1px solid #ccc}header p,header small{color:#102d40}section,.flow{break-inside:avoid}}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%;max-width:680px;margin:18px auto;text-align:center;font:clamp(12px,2.4vw,16px)/1.35 Consolas,monospace;break-inside:avoid}
+.map>*{grid-column:1/-1;justify-self:center}
+.map div{padding:6px 9px;border-radius:7px;background:white;border:1px solid #bdd0d6;max-width:100%;overflow-wrap:anywhere}
+.map i{font: bold 17px/1.1 Arial;color:#087363}
+.map aside{height:14px;width:52%;border:2px solid #087363;border-bottom:0;margin:13px 0 6px;position:relative}
+.map aside:before{content:"";position:absolute;bottom:100%;left:50%;height:15px;border-left:2px solid #087363}
+.map aside:after{content:"";position:absolute;top:100%;left:-5px;width:0;height:0;border:4px solid transparent;border-top:6px solid #087363;box-shadow:none}
+.map .cache{grid-column:1}
+.map .rules,.map .rules~*{grid-column:2}
+.map .rules{position:relative}
+.map .rules:before{content:"";position:absolute;bottom:100%;left:calc(50% - 4px);border:4px solid transparent;border-top:6px solid #087363}
+.map span{display:block;font:13px/1.3 "Segoe UI",sans-serif;color:#465c6a}
+.map div:first-child,.map .result{background:#102d40;color:white}
+.map .rules,.map div:has(strong){background:#dff7ef;border-color:#54b99d}
+@media print{.map div{padding:3px;color:#102d40!important}.map i{line-height:1}#overview{break-before:page}}
+</style>
+</head>
+<body><main>
+<header><small>TEASERVS_CMAKE &nbsp; / &nbsp; QT 6.12.1 · MSVC x64</small>
+<h1>From preset to executable</h1>
+<p>Choose Debug in Visual Studio. CMake reads the project and writes build rules. Ninja runs the tools that turn the Qt form and C++ sources into a Windows application.</p></header>
+<section id="overview">
+<b class="num">OVERVIEW / DEBUG x64</b>
+<h2>From the two preset files to the executable</h2>
+<div class="map">
+<div>CMakePresets.json<br>+<br>CMakeUserPresets.json</div>
+<i>↓</i><div>Resolve preset inheritance</div>
+<i>↓</i><div><strong>Debug-x64</strong></div>
+<i>↓</i><div>Root CMakeLists.txt</div>
+<i>↓</i><div>add_subdirectory("TeaserVS_Cmake")</div>
+<i>↓</i><div>TeaserVS_Cmake/CMakeLists.txt</div>
+<i>↓</i><div>find_package(Qt6 …)</div>
+<i>↓</i><div>Configure and generate</div>
+<aside aria-hidden="true"></aside>
+<div class="cache">CMakeCache.txt<span>Stores configuration values</span></div>
+<div class="rules">build.ninja<span>Defines the build rules</span></div>
+<i>↓</i><div>Ninja</div>
+<i>↓</i><div>MSVC + linker</div>
+<i>↓</i><div class="result">TeaserVS_Cmake.exe</div>
+</div>
+</section>
+<section><b class="num">01 / CONFIGURE</b>
+<h2>Where does Debug get its settings?</h2>
+<p>Open the <strong>002TeaserVStudio</strong> folder in Visual Studio 2022. Selecting <strong>Debug (x64)</strong> chooses the preset named <code>Debug-x64</code>. Follow the arrows to see which settings it inherits.</p>
+<div class="flow">
+<div class="node"><strong>Qt</strong><span>Shared base in <a href="../../CMakePresets.json">CMakePresets.json</a></span><br><code>CMAKE_PREFIX_PATH = $env{QTDIR}</code></div>
+<div class="arrow">↓</div>
+<div class="node"><strong>6.12.1_msvc2022_64</strong><span>Local installation in <a href="../../CMakeUserPresets.json">CMakeUserPresets.json</a></span><br><code>QTDIR = C:/Qt/6.12.1/msvc2022_64</code><br><span>Ninja generator · x64 environment prepared by Visual Studio</span></div>
+<div class="arrow">↓</div>
+<div class="node"><strong>Qt-Default</strong><span>Points both configurations to the selected Qt installation.</span></div>
+<div class="arrow">↙ &nbsp; &nbsp; ↘</div>
+<div class="pair"><div class="node active"><strong>Debug-x64</strong><code>out/build/debug</code></div><div class="node"><strong>Release-x64</strong><code>out/build/release</code></div></div>
+</div>
+<p>The three base presets are hidden. Each visible preset adds its own build type and output directory. Both inherit the Qt path, so <code>find_package()</code> can locate Qt. The local JSON stays out of Git because it contains machine-specific settings.</p>
+</section>
+<section><b class="num">02 / DEFINE</b><h2>How do the two CMakeLists.txt files work together?</h2>
+<p>Presets use <code>inherits</code>. The project files use <code>add_subdirectory()</code> to tell CMake which directory to process next.</p>
+<article><strong><a href="../../CMakeLists.txt">002TeaserVStudio/CMakeLists.txt</a></strong>
+<p>The root file names the overall project and calls <code>add_subdirectory("TeaserVS_Cmake")</code>. The sibling MSBuild project stays outside this build.</p></article>
+<div class="arrow">↓</div>
+<article><strong><a href="../CMakeLists.txt">TeaserVS_Cmake/CMakeLists.txt</a></strong>
+<p>The child directory starts with a copy of the parent’s variable settings. Its own <code>project()</code> sets the local project name. It selects C++17, finds Qt Core, Gui and Widgets, and defines the <code>TeaserVS_Cmake</code> executable and its libraries.</p></article>
+</section>
+<section><b class="num">03 / GENERATE &amp; BUILD</b><h2>What does Ninja do?</h2>
+<p>Ninja is a build tool. It reads the rules CMake generates, checks which files changed and runs the necessary commands in dependency order. For example, after you edit <code>widget.ui</code>, Ninja can rerun Qt’s UI compiler and rebuild the C++ files that depend on the generated header.</p>
+<div class="flow">
+<div class="node"><strong>CMake configures and generates</strong><span><code>CMakeCache.txt</code> records settings. <code>build.ninja</code> contains the build rules.</span></div>
+<div class="arrow">↓</div>
+<div class="node"><strong>Ninja runs the build</strong><span>Qt’s uic and moc generate C++ code. MSVC compiles the sources and the linker combines the object files with the Qt libraries.</span></div>
+<div class="arrow">↓</div>
+<div class="node active"><strong>Debug executable</strong><code>out/build/debug/TeaserVS_Cmake/TeaserVS_Cmake.exe</code></div>
+</div>
+<h2>Which Ninja does this project use?</h2>
+<p>This machine has two copies of Ninja 1.12.1. The Debug cache selects the copy bundled with <strong>Visual Studio 2022 Community</strong>. Qt also provides a copy at <code>C:\Qt\Tools\Ninja\ninja.exe</code>.</p>
+<p>To check the active path, search for <code>CMAKE_MAKE_PROGRAM</code> in <a href="../../out/build/debug/CMakeCache.txt">the Debug cache</a>. The entry <code>CMAKE_GENERATOR</code> identifies the generator.</p>
+</section>
+<section><b class="num">04 / TRY IT</b><h2>Build the Debug target</h2>
+<p>In Visual Studio, select <strong>Debug (x64)</strong> and <strong>TeaserVS_Cmake.exe</strong>. Press <strong>Ctrl + Shift + B</strong> to build or <strong>F5</strong> to debug.</p>
+<p>For the same build in an x64 Developer PowerShell, run these commands from the root folder. The first selects the configuration and the second starts the build.</p>
+<pre>cmake --preset Debug-x64
+cmake --build out/build/debug --target TeaserVS_Cmake</pre>
+</section>
+<footer>002TeaserVStudio / TeaserVS_Cmake · Local project guide</footer>
+</main></body></html>
